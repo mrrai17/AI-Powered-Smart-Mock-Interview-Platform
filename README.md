@@ -1,62 +1,151 @@
 # AI-Powered Smart Mock Interview Preparation Platform
 
-An AI-powered web application that helps candidates prepare for interviews through automatically generated questions, answer evaluation, personalized feedback, and downloadable performance reports.
+An AI-driven interview preparation application that helps candidates practice interviews, evaluate their responses, identify areas for improvement, and track their performance through personalized feedback.
 
-## Features
+Built using **Python, Streamlit, Groq API, and GPT-OSS 120B**, this platform generates role-specific interview questions, evaluates candidate answers, and creates downloadable PDF performance reports.
 
-- **Custom Interview Setup:** Select an interview domain, job role, experience level, difficulty, and number of questions.
-- **AI Question Generation:** Generate relevant interview questions using an LLM through the Groq API.
-- **Answer Evaluation:** Evaluate submitted answers based on relevance, conceptual understanding, technical accuracy, clarity, and completeness.
-- **Personalized Feedback:** Receive scores, strengths, areas for improvement, and suggested answers.
-- **Performance Analysis:** View total score, average score, percentage, and overall performance.
-- **PDF Reports:** Download a detailed interview performance report.
-- **Reset Interview:** Clear the current interview and start a new session.
+---
 
-## Technologies Used
+## Overview
 
-- **Programming Language:** Python
-- **Frontend:** Streamlit
-- **LLM:** GPT-OSS 120B
-- **LLM API:** Groq API
-- **Environment Variables:** python-dotenv
-- **PDF Generation:** ReportLab
+Preparing for interviews requires consistent practice, feedback, and a clear understanding of technical concepts.
+
+This project provides an interactive mock interview environment where candidates can configure interviews based on their preferred domain, job role, experience level, and difficulty.
+
+The application generates relevant questions, evaluates submitted answers, provides personalized suggestions, and produces a downloadable performance report.
+
+## Key Features
+
+- **Custom Interview Configuration:** Select an interview domain, job role, experience level, difficulty, and number of questions.
+- **AI-Powered Question Generation:** Generate relevant interview questions using GPT-OSS 120B through the Groq API.
+- **Answer Evaluation:** Evaluate responses based on relevance, conceptual understanding, technical accuracy, clarity, and completeness.
+- **Personalized Feedback:** Receive scores, strengths, improvement areas, and suggested answers.
+- **Performance Analytics:** View individual scores, average score, total score, percentage, and overall performance.
+- **PDF Report Generation:** Download a detailed report containing interview details and question-wise evaluation results.
+- **Interview Reset:** Clear the current session and start a new mock interview.
+
+## Application Screenshots
+
+### Interview Configuration
+
+![Interview Configuration](Screenshots/Screenshot%202026-12-16%20164120.png)
+
+### Generated Interview Questions
+
+![Generated Interview Questions](Screenshots/Screenshot%202026-12-16%20191930.png)
+
+### Answer Evaluation and Feedback
+
+![Answer Evaluation](Screenshots/Screenshot%202026-12-16%20191948.png)
+
+### Overall Performance Dashboard
+
+![Performance Dashboard](Screenshots/Screenshot%202026-12-16%20192150.png)
+
+## Sample Evaluation Report
+
+The application generates a downloadable PDF report containing interview details, question-wise scores, strengths, improvement suggestions, and personalized feedback.
+
+[**View Sample Interview Performance Report (PDF)**](Screenshots/Interview_Performance_Report.pdf)
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application development |
+| Streamlit | Interactive web application interface |
+| GPT-OSS 120B | Large Language Model for question generation and answer evaluation |
+| Groq API | LLM inference and API integration |
+| python-dotenv | Environment variable management |
+| ReportLab | PDF report generation |
+| Git and GitHub | Version control and project hosting |
+
+## System Architecture
+
+```text
+                  User
+                    |
+                    v
+           Streamlit Interface
+                 app.py
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+   Question Generator   Answer Evaluator
+          |                   |
+          +---------+---------+
+                    |
+                    v
+                 Groq API
+                    |
+                    v
+              GPT-OSS 120B
+                    |
+                    v
+            Generated Responses
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+     Interview UI        PDF Generator
+                              |
+                              v
+                     Performance Report
+```
 
 ## Project Structure
 
 ```text
-AI-Powered-Smart-Mock-Interview-Preparation-Platform/
+AI-Powered-Smart-Mock-Interview-Platform/
+│
+├── Screenshots/
+│   ├── Screenshot 2026-12-16 164120.png
+│   ├── Screenshot 2026-12-16 191930.png
+│   ├── Screenshot 2026-12-16 191948.png
+│   ├── Screenshot 2026-12-16 192150.png
+│   └── Interview_Performance_Report.pdf
 │
 ├── app.py
 ├── groq_client.py
 ├── question_generator.py
 ├── answer_evaluator.py
 ├── pdf_report.py
+│
 ├── requirements.txt
-├── .env
 ├── .gitignore
-├── README.md
-└── venv/
+└── README.md
 ```
 
 ## Installation and Setup
 
-### 1. Clone the repository
+### Prerequisites
+
+- Python 3.10 or later
+- Git
+- A Groq API key
+
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/mrrai17/AI-Powered-Smart-Mock-Interview-Platform.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the Project Directory
 
 ```bash
-cd AI-Powered-Smart-Mock-Interview-Preparation-Platform
+cd AI-Powered-Smart-Mock-Interview-Platform
 ```
 
-### 3. Create and activate a virtual environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
+
+### 4. Activate the Virtual Environment
 
 For Windows PowerShell:
 
@@ -64,53 +153,80 @@ For Windows PowerShell:
 .\venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure the Groq API key
+### 6. Configure Environment Variables
 
-Create a `.env` file in the project root directory and add:
+Create a `.env` file in the project root directory and add your Groq API key:
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-Replace the placeholder with your own Groq API key. Never upload your actual API key to GitHub.
+Replace the placeholder with your actual API key.
 
-### 6. Run the application
+**Security Note:** Never commit your `.env` file or expose your API key publicly.
+
+### 7. Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser, usually at:
+Open the local URL displayed in your terminal, usually:
 
 ```text
 http://localhost:8501
 ```
 
-## How It Works
+---
 
-1. Select the interview domain and job role.
-2. Choose experience level, difficulty, and number of questions.
-3. Generate interview questions using the Groq API.
-4. Submit answers to the generated questions.
-5. Receive AI-based evaluation and personalized feedback.
-6. Review overall performance.
-7. Download the interview report as a PDF.
+## Application Workflow
 
-## Future Improvements
+1. Configure the interview by selecting the domain, job role, experience level, difficulty, and number of questions.
+2. Generate interview questions using the Groq API.
+3. Submit answers to the generated questions.
+4. Receive AI-based evaluation and personalized feedback.
+5. Review individual scores and overall performance.
+6. Download the interview evaluation report as a PDF.
 
-- Add user authentication and interview history.
-- Support multiple LLM models.
-- Add voice-based interview practice.
-- Include a progress dashboard to track improvement over time.
+## Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Integrating Large Language Models using an external API.
+- Designing prompt-based AI workflows.
+- Developing interactive applications using Streamlit.
+- Structuring Python applications into reusable modules.
+- Processing and validating structured AI responses.
+- Generating PDF reports using ReportLab.
+- Managing API keys using environment variables.
+- Using Git and GitHub for version control.
+
+## Future Enhancements
+
+- Voice-based mock interview functionality.
+- User authentication and interview history.
+- Support for additional LLM providers and models.
+- Interview progress tracking and historical performance analytics.
+- More detailed evaluation criteria for technical and HR interviews.
+
+---
 
 ## Author
 
 **Udit Rai**
 
 B.Tech – Artificial Intelligence and Machine Learning
+
+**GitHub:** [@mrrai17](https://github.com/mrrai17)
+
+**Project Repository:** [AI-Powered Smart Mock Interview Platform](https://github.com/mrrai17/AI-Powered-Smart-Mock-Interview-Platform)
+
+---
+
+*Developed as an AI/ML project to explore practical applications of Large Language Models in interview preparation.*
